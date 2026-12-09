@@ -66,6 +66,10 @@ It should say "5 passed" in the terminal. Here's what the tests do:
 ### Run metrics
 Every run logs the number of rows read, rejected and written, plus the elapsed time. This run log is in the Output section.
 
+```
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/leoparkk/penguins-etl:1.0.0
+```
+
 ### Published image (GitHub Container Registry)
 The image is published at `ghcr.io/leoparkk/penguins-etl:1.0.0`. This runs the pipeline without running docker build, or cloning repo.
 
