@@ -17,6 +17,16 @@ Palmer Penguins dataset, collected by Dr. Kristen Gorman and the Palmer Station 
 ## Architecture
 ![Architecture diagram](assets/etl_architecture.png)
 
+## What's needed to run
+Docker is needed. Commands here:
+
+```
+git clone https://github.com/LeoParkk/data-project-1-lp.git
+cd data-project-1-lp
+docker build -t penguins-etl:1.0.0 .
+docker run --rm -v "$(pwd)/output:/app/output" penguins-etl:1.0.0
+```
+
 ## Output
 The pipeline writes output/summary.csv on the host directory. The output folder is mounted into the container (-v "$(pwd)/output:/app/output"), so the file is still there after the container exits.
 
@@ -47,7 +57,7 @@ It should say "5 passed" in the terminal. Here's what the tests do:
 
 - `test_extract()` calls extract(), makes sure results line up with 22 rows, and 8 named columns.
 - `test_transform()` makes sure conversion of body mass from g to kg, and averages by groups is correct
-- `test_missing_data()` checks to see if missing body mass and duplicate rows are absent
+- `test_missing_data()` checks to see if missing body mass and duplicate rows are rejected
 - `test_load()` makes sure there is a saved 1 row table, with 3 columns
 - `test_full_pipeline()` runs the entire pipeline with the sample data, and makes sure the output is the same as the expected/summary_sample.csv 
 
@@ -57,7 +67,7 @@ It should say "5 passed" in the terminal. Here's what the tests do:
 Every run logs the number of rows read, rejected and written, plus the elapsed time. This run log is in the Output section.
 
 ### Published image (GitHub Container Registry)
-The image is published at `ghcr.io/leoparkk/penguins-etl:1.0.0`. This runs the pipeline running docker build first.
+The image is published at `ghcr.io/leoparkk/penguins-etl:1.0.0`. This runs the pipeline without running docker build, or cloning repo.
 
 ### Cloud execution on EC2
 I launched an Ubuntu `t3.micro` EC2 instance, installed Docker with a user data script, pulled the image from GHCR, and ran the pipeline. The output was saved to a mounted `output/` folder on the instance.
